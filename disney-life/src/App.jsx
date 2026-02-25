@@ -1,28 +1,45 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import PokemonDetails from "./pages/PokemonDetails";
-import Watchlist from "./pages/Watchlist";
-import Navbar from "./components/Navbar";
-import { useThemeStore } from "./store/themeStore";
 import { useEffect } from "react";
 
-export default function App() {
-  const darkMode = useThemeStore((s) => s.darkMode);
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import MovieDetails from "./pages/MovieDetails";
+import Watchlist from "./pages/Watchlist";
 
+import { useThemeStore } from "./store/themeStore";
+
+export default function App() {
+  const darkMode = useThemeStore((state) => state.darkMode);
+
+  // ✅ Sync Tailwind dark class with Zustand
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
+    const root = document.documentElement;
+    root.classList.toggle("dark", darkMode);
   }, [darkMode]);
 
   return (
-    <div className="min-h-screen transition-colors">
-      <BrowserRouter>
+    <BrowserRouter>
+      <div className="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors duration-300">
+        {/* 🔝 Navbar */}
         <Navbar />
+
+        {/* 📄 Pages */}
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/pokemon/:name" element={<PokemonDetails />} />
+          <Route path="/movie/:id" element={<MovieDetails />} />
           <Route path="/watchlist" element={<Watchlist />} />
+
+          {/* ✅ Optional: 404 fallback */}
+          <Route
+            path="*"
+            element={
+              <div className="p-10 text-center text-gray-400">
+                Page Not Found 🚫
+              </div>
+            }
+          />
         </Routes>
-      </BrowserRouter>
-    </div>
+      </div>
+    </BrowserRouter>
   );
 }

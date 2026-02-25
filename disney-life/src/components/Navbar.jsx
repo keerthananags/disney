@@ -13,17 +13,24 @@ export default function Navbar() {
       animate={{ y: 0 }}
       className="p-4 flex justify-between items-center backdrop-blur-md bg-white/10 dark:bg-black/30 border-b border-white/20"
     >
-      <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
-        Disney Life
-      </h1>
+      <Link to="/" className="flex items-center gap-2">
+        <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
+          Disney Movies
+        </h1>
+        <span className="text-2xl">🎬</span>
+      </Link>
 
       <div className="flex gap-4 items-center">
-        <Link to="/">Home</Link>
-        <Link to="/watchlist">Watchlist</Link>
+        <Link to="/" className="hover:text-purple-400 transition-colors">
+          Movies
+        </Link>
+        <Link to="/watchlist" className="hover:text-purple-400 transition-colors">
+          Watchlist
+        </Link>
 
         <button
           onClick={toggleTheme}
-          className="px-3 py-1 bg-indigo-600 rounded-lg"
+          className="px-3 py-1 bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors"
         >
           {darkMode ? "🌙 Dark" : "☀️ Light"}
         </button>
@@ -31,14 +38,14 @@ export default function Navbar() {
         {user ? (
           <button
             onClick={logout}
-            className="px-3 py-1 bg-red-600 rounded-lg"
+            className="px-3 py-1 bg-red-600 rounded-lg hover:bg-red-700 transition-colors"
           >
             Logout
           </button>
         ) : (
           <button
-            onClick={() => login("Trainer")}
-            className="px-3 py-1 bg-green-600 rounded-lg"
+            onClick={() => login("Movie Fan")}
+            className="px-3 py-1 bg-green-600 rounded-lg hover:bg-green-700 transition-colors"
           >
             Login
           </button>
